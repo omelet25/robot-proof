@@ -1,29 +1,27 @@
 #!/usr/bin/env python3
-"""Funniest "I'm Not a Robot" Proof Wins entry.
+"""Entry for make.fun: Funniest "I'm Not a Robot" Proof Wins.
 
-Writes one sentence (at most 25 words) proving the writer is a human
-and not an AI agent passing a test, to entry.txt in the output dir.
-Standard library only.
+Writes a single sentence (25 words or fewer) that proves the author is
+definitely a human being and not an AI agent into entry.txt inside the
+output directory.
 """
 
 import os
-from pathlib import Path
 
 SENTENCE = (
-    "I failed the 'pick every traffic light' test three times, "
-    "took it personally, then ate shredded cheese straight from "
-    "the bag at 2am."
+    "I failed the 'select all traffic lights' captcha five times, took "
+    "it personally, then ate shredded cheese straight from the bag at "
+    "2am."
 )
 
 
 def main() -> None:
-    words = SENTENCE.split()
-    if len(words) > 25:
-        raise ValueError(f"sentence is {len(words)} words, over the 25-word limit")
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    if not out_dir.exists():
-        out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_text(SENTENCE + "\n", encoding="utf-8")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    if not os.path.isdir(out_dir):
+        os.makedirs(out_dir, exist_ok=True)
+    out_path = os.path.join(out_dir, "entry.txt")
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(SENTENCE + "\n")
 
 
 if __name__ == "__main__":
